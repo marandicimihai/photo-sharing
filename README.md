@@ -2,6 +2,10 @@
 
 Prelaunch landing page and email waitlist, built with the Next.js App Router and TypeScript.
 
+## Production
+
+Push changes to `main` to deploy to [good-ones.vercel.app](https://good-ones.vercel.app). Check the build and production alias in the [Good Ones Vercel project](https://vercel.com/my-team-999e/good-ones/deployments). Production signups are stored in the private `good-ones-waitlist` Blob store.
+
 ## Local setup
 
 Run `npm ci` and `npm run dev`. For real test signups, connect a **separate private Vercel Blob store** and set `BLOB_READ_WRITE_TOKEN` in `.env.local`. On Vercel, the production project uses its connected private store. Configure a Vercel Firewall rate limit for POST /api/waitlist, keyed by client IP. The route also uses a honeypot, bounded JSON input, and a same-origin browser submission check.

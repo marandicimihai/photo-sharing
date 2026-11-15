@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Good Ones
 
-## Getting Started
+Prelaunch landing page and email waitlist, built with the Next.js App Router and TypeScript.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Run `npm ci` and `npm run dev`. For real test signups, connect a **separate private Vercel Blob store** and set `BLOB_READ_WRITE_TOKEN` in `.env.local`. On Vercel, the production project uses its connected private store. Configure a Vercel Firewall rate limit for POST /api/waitlist, keyed by client IP. The route also uses a honeypot, bounded JSON input, and a same-origin browser submission check.
+
+The waitlist stores one private text object per normalized email. The object name is the SHA-256 hash of that email. Concurrent or repeated submissions use the same object name and return the same success response. The form uses the email only for the launch notification.
+
+## Retrieve the waitlist
+
+With access to the production store, copy its **read/write token** from the store settings into a local, Git-ignored `.env.waitlist` as `BLOB_READ_WRITE_TOKEN`. Keep this file and the resulting list private. On Node 22 or later:
+
+```sh
+(umask 077 && node --env-file=.env.waitlist scripts/waitlist.mjs export > waitlist.csv)
+node --env-file=.env.waitlist scripts/waitlist.mjs check email@example.com
+node --env-file=.env.waitlist scripts/waitlist.mjs delete email@example.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+You can also browse the objects under `signups/` in the Vercel Storage dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Image credits
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The following illustrative photos are by Askar Abayev on Pexels, under the [Pexels License](https://www.pexels.com/license/), which permits commercial web use and editing without attribution. The images were resized and encoded as WebP.
 
-## Learn More
+- [Backyard dinner](https://www.pexels.com/photo/a-group-of-people-having-dinner-at-the-backyard-5638815/)
+- [Friends toasting](https://www.pexels.com/photo/laughing-family-toasting-at-dinner-in-garden-5638812/)
+- [Pouring wine](https://www.pexels.com/photo/crop-person-pouring-wine-in-glass-on-family-dinner-5638746/)
+- [Friends chatting](https://www.pexels.com/photo/friends-gathering-at-dinner-in-night-garden-and-chatting-5638834/)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The typefaces are Bricolage Grotesque and DM Sans. Their OFL notices are in `public/fonts/`. Interaction details follow [Emil Kowalski’s design engineering skill](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng).

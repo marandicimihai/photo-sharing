@@ -34,3 +34,23 @@ The following illustrative photos are by Askar Abayev on Pexels, under the [Pexe
 - [Friends chatting](https://www.pexels.com/photo/friends-gathering-at-dinner-in-night-garden-and-chatting-5638834/)
 
 The typefaces are Bricolage Grotesque and DM Sans. Their OFL notices are in `public/fonts/`. Interaction details follow [Emil Kowalski’s design engineering skill](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng).
+
+## Instagram and TikTok campaign tracking
+
+The links /from/ig, /from/ig-story-a, /from/ig-story-final, and /from/tt
+serve the landing page with the homepage as the canonical URL. Enable Vercel
+Web Analytics for the project before deployment. Verify landing visits by path
+in Web Analytics and use one visit metric across the campaign.
+
+The first successful signup determines the source. Tagged signups use a private
+JSON record at the same email-hash path as earlier text records. The email
+export supports both formats. To report only new signups in the campaign window,
+run this with private store access:
+
+```sh
+node scripts/waitlist.mjs report 2026-11-17T20:00:00+02:00 2026-12-01T20:00:00+02:00
+```
+
+The start is inclusive and the end is exclusive. For the one-week fallback,
+use November 24 through December 8 at the same local times. Enter only the
+aggregate counts in the campaign tracker.

@@ -1,4 +1,5 @@
 import { head, put } from "@vercel/blob";
+import { normalizeSource } from "../../../lib/campaign-sources.mjs";
 import { normalizeEmail, signupPath } from "../../../lib/waitlist-email.mjs";
 
 const maxBodyBytes = 2048;
@@ -60,10 +61,11 @@ export async function POST(request: Request) {
   }
 
   const path = signupPath(email);
+  const source = normalizeSource(payload?.source);
   try {
-    await put(path, email, {
+    await put(path, source ? JSON.stringify({ email, source }) : email, {
       access: "private",
-      contentType: "text/plain",
+      contentType: source ? "application/json" : "text/plain",
       addRandomSuffix: false,
       allowOverwrite: false,
     });

@@ -1,7 +1,9 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://good-ones.vercel.app/" },
   title: "Good Ones — Get the photos your friends took",
   description:
     "Pick the photos you want to share after a hangout. Good Ones sends them to the friends who were there. Join the waitlist for launch.",
@@ -12,7 +14,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

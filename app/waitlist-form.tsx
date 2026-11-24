@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-export default function WaitlistForm() {
+export default function WaitlistForm({ source }: { source?: string }) {
   const [status, setStatus] = useState<
     "ready" | "pending" | "success" | "error"
   >("ready");
@@ -21,6 +21,7 @@ export default function WaitlistForm() {
         body: JSON.stringify({
           email: data.get("email"),
           website: data.get("website"),
+          source,
         }),
         signal: AbortSignal.timeout(15000),
       });

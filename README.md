@@ -1,10 +1,10 @@
-# Good Ones
+# Flashbacks
 
 Prelaunch landing page and email waitlist, built with the Next.js App Router and TypeScript.
 
 ## Production
 
-Push changes to `main` to deploy to [good-ones.vercel.app](https://good-ones.vercel.app). Check the build and production alias in the [Good Ones Vercel project](https://vercel.com/my-team-999e/good-ones/deployments). Production signups are stored in the private `good-ones-waitlist` Blob store.
+Push changes to `main` to deploy to [good-ones.vercel.app](https://good-ones.vercel.app). Check the build and production alias in the [Vercel project](https://vercel.com/my-team-999e/good-ones/deployments). Production signups are stored in the private `good-ones-waitlist` Blob store.
 
 ## Local setup
 

@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   const site = request.headers.get("sec-fetch-site");
   if (site === "cross-site" || site === "same-site") {
     return Response.json(
-      { message: "Please submit from the Good Ones site." },
+      { message: "Please submit from the Flashbacks site." },
       { status: 403 },
     );
   }

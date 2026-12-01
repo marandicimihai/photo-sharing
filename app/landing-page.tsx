@@ -5,11 +5,11 @@ const photos = ["toast", "pour", "friends"];
 
 function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Good Ones home">
+    <a className="brand" href="/" aria-label="Flashbacks home">
       <span className="brand-icon" aria-hidden="true">
         ✳
       </span>{" "}
-      good ones<span className="brand-dot">.</span>
+      Flashbacks<span className="brand-dot">.</span>
     </a>
   );
 }
@@ -36,7 +36,7 @@ export default function LandingPage({ source }: { source?: string }) {
               <em>friends’ phones.</em>
             </h1>
             <p className="intro">
-              After a hangout, pick the photos you want to share. Good Ones
+              After a hangout, pick the photos you want to share. Flashbacks
               sends your picks to the friends who were there.
             </p>
             <WaitlistForm source={source} />
@@ -128,7 +128,7 @@ export default function LandingPage({ source }: { source?: string }) {
       </main>
       <footer className="shell site-footer">
         <Brand />
-        <span>© 2026 Good Ones</span>
+        <span>© 2026 Flashbacks</span>
       </footer>
     </>
   );

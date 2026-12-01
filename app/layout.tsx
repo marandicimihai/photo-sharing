@@ -4,9 +4,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://good-ones.vercel.app/" },
-  title: "Good Ones — Get the photos your friends took",
+  title: "Flashbacks — Get the photos your friends took",
   description:
-    "Pick the photos you want to share after a hangout. Good Ones sends them to the friends who were there. Join the waitlist for launch.",
+    "Pick the photos you want to share after a hangout. Flashbacks sends them to the friends who were there. Join the waitlist for launch.",
 };
 
 export default function RootLayout({

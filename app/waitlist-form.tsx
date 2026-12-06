@@ -71,7 +71,7 @@ export default function WaitlistForm({ source }: { source?: string }) {
             : pending
               ? "Joining…"
               : "Notify me at launch"}
-          {!pending && <span aria-hidden="true">{done ? "✓" : "↗"}</span>}
+          {done && <span aria-hidden="true">✓</span>}
         </button>
       </div>
       <div className="trap" aria-hidden="true">

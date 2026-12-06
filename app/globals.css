@@ -328,12 +328,6 @@ h1 {
 .thumbnails img {
   object-fit: cover;
 }
-.gallery-status {
-  margin-top: 8px;
-  color: #205439;
-  font-size: 12px;
-  font-weight: 700;
-}
 .selection {
   margin-top: 13px;
   padding: 10px;

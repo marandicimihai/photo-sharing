@@ -1,9 +1,8 @@
 import Image from "next/image";
 import WaitlistForm from "./waitlist-form";
 
-const album = "Friday dinner";
+const hangout = "Friday dinner";
 const date = "Dec 4";
-const audience = "You, Maya, Leo and Sam";
 const picks = [
   { photo: "toast", selected: true },
   { photo: "pour", selected: false },
@@ -20,17 +19,13 @@ function Brand() {
   );
 }
 
-function AlbumTitle() {
+function HangoutTitle() {
   return (
     <div className="album-title">
-      <strong>{album}</strong>
+      <strong>{hangout}</strong>
       <time dateTime="2026-12-04">{date}</time>
     </div>
   );
-}
-
-function AlbumAudience() {
-  return <p className="album-audience"><strong>Visible to</strong> {audience}</p>;
 }
 
 function HangoutNotification() {
@@ -38,9 +33,9 @@ function HangoutNotification() {
     <div className="hangout-notification">
       <span className="brand-icon" aria-hidden="true">✳</span>
       <div>
-        <strong>Flashbacks · Hangout detected</strong>
-        <p>{album} · {date}</p>
-        <p>{selectedCount} suggested photos to review</p>
+        <strong>Flashbacks · Photos to share</strong>
+        <p>{hangout} · {date}</p>
+        <p>{picks.length} suggestions from your camera roll</p>
       </div>
     </div>
   );
@@ -62,7 +57,7 @@ function SelectionTray() {
         ))}
       </div>
       <div className="selection-footer">
-        <AlbumAudience />
+        <p className="album-audience"><strong>Share with</strong> Maya and Leo</p>
         <span className="preview-action">Send {selectedCount} photos</span>
       </div>
     </div>
@@ -80,12 +75,11 @@ export default function LandingPage({ source }: { source?: string }) {
         <section className="shell hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">In development</p>
-            <h1 id="hero-title">The good photos are on your friends’ phones.</h1>
+            <h1 id="hero-title">See which photos to share after a hangout.</h1>
             <p className="intro">
-              We’re building Flashbacks to use Bluetooth to detect hangouts
-              with friends and suggest photos to share. Tap the notification,
-              review your picks, and send. Photos your friends send land in
-              your phone’s gallery automatically.
+              Flashbacks uses Bluetooth and location to recognize when you’ve
+              been with friends. It suggests which photos from your camera roll
+              to send them.
             </p>
             <div id="waitlist" tabIndex={-1}>
               <WaitlistForm source={source} />
@@ -94,7 +88,7 @@ export default function LandingPage({ source }: { source?: string }) {
           <figure className="hero-visual">
             <figcaption className="preview-caption">
               <span>Concept preview</span>
-              <span>Bluetooth hangout detection</span>
+              <span>Friday dinner</span>
             </figcaption>
             <div className="album-preview">
               <HangoutNotification />
@@ -102,8 +96,8 @@ export default function LandingPage({ source }: { source?: string }) {
               <div className="gallery-receipt">
                 <span aria-hidden="true">✓</span>
                 <div>
-                  <strong>Saved to your phone’s gallery</strong>
-                  <p>2 photos from Maya and Leo</p>
+                  <strong>Albums with friends</strong>
+                  <p>Maya · Leo</p>
                 </div>
               </div>
             </div>
@@ -111,7 +105,7 @@ export default function LandingPage({ source }: { source?: string }) {
         </section>
         <section className="flow" id="how" aria-labelledby="flow-title">
           <div className="shell">
-            <h2 id="flow-title">From hangout to your gallery</h2>
+            <h2 id="flow-title">How photo suggestions work</h2>
             <ol className="steps" role="list">
               <li>
                 <div className="step-art hangout">
@@ -119,53 +113,51 @@ export default function LandingPage({ source }: { source?: string }) {
                     <HangoutNotification />
                   </div>
                 </div>
-                <h3><span>1.</span> Get a hangout notification</h3>
+                <h3><span>1.</span> Get photo suggestions</h3>
                 <p className="step-copy">
-                  Bluetooth helps Flashbacks recognize when you’re with friends
-                  from the app. It would suggest the hangout and photos you took
-                  around that time, then send a notification when they’re ready to review.
+                  Flashbacks uses Bluetooth and location to recognize when
+                  you’ve been with friends. It suggests photos you took around
+                  that time.
                 </p>
               </li>
               <li>
                 <div className="step-art picks">
                   <div className="mock">
-                    <AlbumTitle />
+                    <HangoutTitle />
                     <SelectionTray />
                   </div>
                 </div>
-                <h3><span>2.</span> Review your picks and send</h3>
+                <h3><span>2.</span> See who to share with</h3>
                 <p className="step-copy">
-                  Tap the notification to see the suggested photos and who will
-                  receive them. Change the selection if you want, then tap Send
-                  to share your picks with the hangout group.
+                  Open the suggestions to see the photos and the friends you
+                  could send them to. We’re exploring sending over the internet
+                  or through AirDrop when you’re nearby.
                 </p>
               </li>
               <li>
                 <div className="step-art shared">
                   <div className="mock">
-                    <AlbumTitle />
+                    <strong>Albums with friends</strong>
                     <div className="gallery-photos">
                       <figure>
                         <div className="gallery-photo">
                           <Image src="/photos/dinner.webp" alt="Friends around the dinner table" fill sizes="120px" />
                         </div>
-                        <figcaption>From Maya</figcaption>
+                        <figcaption>Maya</figcaption>
                       </figure>
                       <figure>
                         <div className="gallery-photo">
                           <Image src="/photos/pour.webp" alt="A drink being poured at dinner" fill sizes="120px" />
                         </div>
-                        <figcaption>From Leo</figcaption>
+                        <figcaption>Leo</figcaption>
                       </figure>
                     </div>
-                    <p className="gallery-status">✓ Saved to your phone’s gallery</p>
                   </div>
                 </div>
-                <h3><span>3.</span> Find their photos in your gallery</h3>
+                <h3><span>3.</span> Find photos by friend</h3>
                 <p className="step-copy">
-                  When Maya and Leo send their picks, even the next morning,
-                  Flashbacks would save them to your phone’s gallery automatically.
-                  There’s no download button to tap.
+                  Flashbacks keeps a separate album for each friend. We’re also
+                  considering group albums for the photos from a single hangout.
                 </p>
               </li>
             </ol>
@@ -179,26 +171,24 @@ export default function LandingPage({ source }: { source?: string }) {
               <dd>
                 For automatic hangout detection, everyone taking part would need
                 Flashbacks and would need to connect with each other in the app.
-                We’re exploring both receiving an album without installing the app
-                and inviting someone manually if detection misses them.
+                We’re still working out how friends without the app could
+                receive photos and how to add someone if detection misses them.
               </dd>
             </div>
             <div>
               <dt>Who sees my photos?</dt>
               <dd>
-                The friends listed in the hangout album would see the photos
-                you send. Each friend reviews their own suggested photos before sending. We’re still working out whether and how people in a
-                photo could approve its sharing.
+                We’re still working out how you confirm suggested photos,
+                who can see them, and what you can do after sending them.
               </dd>
             </div>
             <div>
               <dt>What does nearby detection use?</dt>
               <dd>
-                The pilot uses Bluetooth to detect nearby friends and location to
-                help when Bluetooth misses a meetup. Those signals depend on
-                permissions you grant on your phone. We’re still working out what
-                stays on your phone and what would be sent to our service for
-                group albums.
+                Flashbacks uses Bluetooth and location with the permissions
+                you grant. Location can help detect when you’re near a friend
+                if Bluetooth is off. We’re still working out how often
+                Flashbacks would check proximity with our server.
               </dd>
             </div>
           </dl>

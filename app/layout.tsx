@@ -2,9 +2,9 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "Flashbacks | Automatic hangout and photo suggestions";
+const title = "Flashbacks | Photo suggestions for sharing with friends";
 const description =
-  "We’re building Flashbacks to detect hangouts with Bluetooth and suggest photos. Tap the notification to review and send. Friends’ photos save to your gallery.";
+  "Flashbacks uses Bluetooth and location to recognize hangouts and suggests which photos from your camera roll to share with the friends who were there.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://good-ones.vercel.app/" },

@@ -33,11 +33,24 @@ function AlbumAudience() {
   return <p className="album-audience"><strong>Visible to</strong> {audience}</p>;
 }
 
+function HangoutNotification() {
+  return (
+    <div className="hangout-notification">
+      <span className="brand-icon" aria-hidden="true">✳</span>
+      <div>
+        <strong>Flashbacks · Hangout detected</strong>
+        <p>{album} · {date}</p>
+        <p>{selectedCount} suggested photos to review</p>
+      </div>
+    </div>
+  );
+}
+
 function SelectionTray() {
   return (
     <div className="selection">
       <div className="selection-heading">
-        <strong>Your camera roll</strong>
+        <strong>Suggested photos</strong>
         <span>{selectedCount} selected</span>
       </div>
       <div className="thumbnails" aria-hidden="true">
@@ -50,7 +63,7 @@ function SelectionTray() {
       </div>
       <div className="selection-footer">
         <AlbumAudience />
-        <span className="preview-action">Add {selectedCount} photos</span>
+        <span className="preview-action">Send {selectedCount} photos</span>
       </div>
     </div>
   );
@@ -69,8 +82,10 @@ export default function LandingPage({ source }: { source?: string }) {
             <p className="eyebrow">In development</p>
             <h1 id="hero-title">The good photos are on your friends’ phones.</h1>
             <p className="intro">
-              We’re building one shared album for each hangout. Everyone picks
-              which of their photos to add, even after they get home.
+              We’re building Flashbacks to use Bluetooth to detect hangouts
+              with friends and suggest photos to share. Tap the notification,
+              review your picks, and send. Photos your friends send land in
+              your phone’s gallery automatically.
             </p>
             <div id="waitlist" tabIndex={-1}>
               <WaitlistForm source={source} />
@@ -79,45 +94,36 @@ export default function LandingPage({ source }: { source?: string }) {
           <figure className="hero-visual">
             <figcaption className="preview-caption">
               <span>Concept preview</span>
-              <span>Shared album</span>
+              <span>Bluetooth hangout detection</span>
             </figcaption>
             <div className="album-preview">
-              <AlbumTitle />
-              <AlbumAudience />
-              <div className="album-photos">
-                <figure>
-                  <div className="album-photo">
-                    <Image src="/photos/dinner.webp" alt="Friends around the dinner table" fill sizes="(max-width: 800px) 55vw, 350px" loading="eager" />
-                  </div>
-                  <figcaption>Maya’s photo</figcaption>
-                </figure>
-                <figure>
-                  <div className="album-photo">
-                    <Image src="/photos/pour.webp" alt="A drink being poured at dinner" fill sizes="(max-width: 800px) 35vw, 220px" loading="eager" />
-                  </div>
-                  <figcaption>Leo’s photo</figcaption>
-                </figure>
-              </div>
+              <HangoutNotification />
               <SelectionTray />
+              <div className="gallery-receipt">
+                <span aria-hidden="true">✓</span>
+                <div>
+                  <strong>Saved to your phone’s gallery</strong>
+                  <p>2 photos from Maya and Leo</p>
+                </div>
+              </div>
             </div>
           </figure>
         </section>
         <section className="flow" id="how" aria-labelledby="flow-title">
           <div className="shell">
-            <h2 id="flow-title">How Friday’s album would work</h2>
+            <h2 id="flow-title">From hangout to your gallery</h2>
             <ol className="steps" role="list">
               <li>
                 <div className="step-art hangout">
                   <div className="mock">
-                    <p className="mock-label">Suggested hangout</p>
-                    <AlbumTitle />
-                    <AlbumAudience />
+                    <HangoutNotification />
                   </div>
                 </div>
-                <h3><span>1.</span> A hangout becomes an album</h3>
+                <h3><span>1.</span> Get a hangout notification</h3>
                 <p className="step-copy">
-                  Flashbacks would use nearby detection to suggest one album for
-                  the friends using the app who were at dinner together.
+                  Bluetooth helps Flashbacks recognize when you’re with friends
+                  from the app. It would suggest the hangout and photos you took
+                  around that time, then send a notification when they’re ready to review.
                 </p>
               </li>
               <li>
@@ -127,35 +133,39 @@ export default function LandingPage({ source }: { source?: string }) {
                     <SelectionTray />
                   </div>
                 </div>
-                <h3><span>2.</span> Everyone chooses their own photos</h3>
+                <h3><span>2.</span> Review your picks and send</h3>
                 <p className="step-copy">
-                  Pick which of your photos to add. You’d see who can view them
-                  before you share.
+                  Tap the notification to see the suggested photos and who will
+                  receive them. Change the selection if you want, then tap Send
+                  to share your picks with the hangout group.
                 </p>
               </li>
               <li>
                 <div className="step-art shared">
-                  <div className="mock album-list">
-                    <div className="new-photo">
-                      <strong>Leo added a photo</strong>
-                      <span>Saturday morning</span>
+                  <div className="mock">
+                    <AlbumTitle />
+                    <div className="gallery-photos">
+                      <figure>
+                        <div className="gallery-photo">
+                          <Image src="/photos/dinner.webp" alt="Friends around the dinner table" fill sizes="120px" />
+                        </div>
+                        <figcaption>From Maya</figcaption>
+                      </figure>
+                      <figure>
+                        <div className="gallery-photo">
+                          <Image src="/photos/pour.webp" alt="A drink being poured at dinner" fill sizes="120px" />
+                        </div>
+                        <figcaption>From Leo</figcaption>
+                      </figure>
                     </div>
-                    <div className="recent-album">
-                      <div className="cover-photo">
-                        <Image src="/photos/dinner.webp" alt="" fill sizes="40px" />
-                      </div>
-                      <AlbumTitle />
-                    </div>
-                    <div className="older-album">
-                      <strong>Sunday brunch</strong>
-                      <time dateTime="2026-11-29">Nov 29</time>
-                    </div>
+                    <p className="gallery-status">✓ Saved to your phone’s gallery</p>
                   </div>
                 </div>
-                <h3><span>3.</span> Come back to Friday’s photos</h3>
+                <h3><span>3.</span> Find their photos in your gallery</h3>
                 <p className="step-copy">
-                  Leo can add a photo the next morning. When you want to find it
-                  later, Friday dinner has its own album.
+                  When Maya and Leo send their picks, even the next morning,
+                  Flashbacks would save them to your phone’s gallery automatically.
+                  There’s no download button to tap.
                 </p>
               </li>
             </ol>
@@ -176,8 +186,8 @@ export default function LandingPage({ source }: { source?: string }) {
             <div>
               <dt>Who sees my photos?</dt>
               <dd>
-                The friends listed in the hangout album would see the photos you
-                choose to add. We’re still working out whether and how people in a
+                The friends listed in the hangout album would see the photos
+                you send. Each friend reviews their own suggested photos before sending. We’re still working out whether and how people in a
                 photo could approve its sharing.
               </dd>
             </div>

@@ -226,8 +226,7 @@ h1 {
 .preview-caption,
 .album-title,
 .selection-heading,
-.selection-footer,
-.older-album {
+.selection-footer {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -252,57 +251,88 @@ h1 {
   letter-spacing: -0.035em;
   font-size: 17px;
 }
-.album-preview > .album-title strong {
-  font-size: clamp(23px, 3vw, 33px);
+.hangout-notification,
+.gallery-receipt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+.hangout-notification {
+  padding: 11px;
+  background: #ede6dc;
+  border-radius: 10px;
+}
+.hangout-notification .brand-icon {
+  flex: none;
+  background: #fffdf8;
+}
+.hangout-notification strong,
+.gallery-receipt strong {
+  font-size: 13px;
+}
+.hangout-notification p,
+.gallery-receipt p,
 .album-title time,
 .album-audience,
 .selection-heading span,
-.album-photos figcaption,
-.mock-label,
-.new-photo span,
-.older-album time {
+.gallery-photos figcaption {
   color: var(--muted);
   font-size: 12px;
-}
-.album-title time,
-.older-album time {
-  white-space: nowrap;
-}
-.album-audience {
   line-height: 1.35;
+}
+.hangout-notification p:first-of-type {
+  margin-top: 3px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.album-title time {
+  white-space: nowrap;
 }
 .album-audience strong {
   color: var(--ink);
   font-weight: 700;
 }
-.album-photos {
+.gallery-receipt {
+  margin-top: 13px;
+  padding: 7px 3px 0;
+}
+.gallery-receipt > span {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 9px;
-  margin-top: 14px;
+  place-items: center;
+  flex: 0 0 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #e2ece0;
+  color: #205439;
 }
-.album-photos figure {
-  min-width: 0;
+.gallery-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 7px;
 }
-.album-photos figcaption {
-  margin-top: 5px;
+.gallery-photos figcaption {
+  margin-top: 3px;
 }
-.album-photo,
-.thumbnails > div,
-.cover-photo {
+.gallery-photo,
+.thumbnails > div {
   position: relative;
   overflow: hidden;
   background: #503025;
 }
-.album-photo {
-  height: clamp(105px, 27vw, 187px);
-  border-radius: 9px;
+.gallery-photo {
+  height: 60px;
+  border-radius: 6px;
 }
-.album-photo img,
-.thumbnails img,
-.cover-photo img {
+.gallery-photo img,
+.thumbnails img {
   object-fit: cover;
+}
+.gallery-status {
+  margin-top: 8px;
+  color: #205439;
+  font-size: 12px;
+  font-weight: 700;
 }
 .selection {
   margin-top: 13px;
@@ -319,7 +349,7 @@ h1 {
   margin: 8px 0 10px;
 }
 .thumbnails > div {
-  height: clamp(41px, 13vw, 68px);
+  height: clamp(61px, 19vw, 118px);
   border-radius: 6px;
 }
 .thumbnails .selected {
@@ -393,42 +423,12 @@ h2 {
   padding: 11px;
   font-size: 13px;
 }
-.mock-label {
-  margin-bottom: 8px;
-}
-.mock > .album-audience {
-  margin-top: 5px;
-}
 .mock .selection {
   margin-top: 6px;
   padding: 8px;
 }
 .mock .thumbnails > div {
   height: 40px;
-}
-.new-photo span {
-  display: block;
-  margin-top: 2px;
-}
-.recent-album,
-.older-album {
-  border-top: 1px solid #e6d8ce;
-  margin-top: 9px;
-  padding-top: 8px;
-}
-.recent-album {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.recent-album .album-title {
-  flex: 1;
-}
-.cover-photo {
-  width: 32px;
-  height: 32px;
-  border-radius: 5px;
-  flex: none;
 }
 .steps h3 {
   margin-top: 13px;

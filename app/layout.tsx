@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "Flashbacks | Photo suggestions for sharing with friends";
 const description =
-  "Flashbacks uses Bluetooth and location to recognize hangouts and suggests which photos from your camera roll to share with the friends who were there.";
+  "Flashbacks is in development: a planned app that suggests photos from your camera roll to share with the friends you spent time with. Explore the concept.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://good-ones.vercel.app/" },

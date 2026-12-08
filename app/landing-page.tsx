@@ -1,5 +1,6 @@
 import Image from "next/image";
 import WaitlistForm from "./waitlist-form";
+import SharingPreview from "./sharing-preview";
 
 const hangout = "Friday dinner";
 const date = "Dec 4";
@@ -77,10 +78,10 @@ export default function LandingPage({ source }: { source?: string }) {
             <p className="eyebrow">In development</p>
             <h1 id="hero-title">See which photos to share after a hangout.</h1>
             <p className="intro">
-              Flashbacks uses Bluetooth and location to recognize when you’ve
-              been with friends. It suggests which photos from your camera roll
-              to send them.
+              The idea: suggest photos from your camera roll to share with the
+              friends you spent time with.
             </p>
+            <p className="mechanism">Planned Bluetooth and location detection would help identify the hangout. The app is in development; the preview shows a proposed flow.</p>
             <div id="waitlist" tabIndex={-1}>
               <WaitlistForm source={source} />
             </div>
@@ -92,11 +93,11 @@ export default function LandingPage({ source }: { source?: string }) {
             </figcaption>
             <div className="album-preview">
               <HangoutNotification />
-              <SelectionTray />
+              <SharingPreview />
               <div className="gallery-receipt">
                 <span aria-hidden="true">✓</span>
                 <div>
-                  <strong>Albums with friends</strong>
+                  <strong>Planned albums with friends</strong>
                   <p>Maya · Leo</p>
                 </div>
               </div>
@@ -105,7 +106,7 @@ export default function LandingPage({ source }: { source?: string }) {
         </section>
         <section className="flow" id="how" aria-labelledby="flow-title">
           <div className="shell">
-            <h2 id="flow-title">How photo suggestions work</h2>
+            <h2 id="flow-title">The planned flow</h2>
             <ol className="steps" role="list">
               <li>
                 <div className="step-art hangout">
@@ -115,9 +116,8 @@ export default function LandingPage({ source }: { source?: string }) {
                 </div>
                 <h3><span>1.</span> Get photo suggestions</h3>
                 <p className="step-copy">
-                  Flashbacks uses Bluetooth and location to recognize when
-                  you’ve been with friends. It suggests photos you took around
-                  that time.
+                  The plan is to use Bluetooth and location to identify a hangout
+                  with connected friends and suggest photos taken around that time.
                 </p>
               </li>
               <li>
@@ -127,17 +127,17 @@ export default function LandingPage({ source }: { source?: string }) {
                     <SelectionTray />
                   </div>
                 </div>
-                <h3><span>2.</span> See who to share with</h3>
+                <h3><span>2.</span> Review photos and recipients</h3>
                 <p className="step-copy">
-                  Open the suggestions to see the photos and the friends you
-                  could send them to. We’re exploring sending over the internet
-                  or through AirDrop when you’re nearby.
+                  The proposed flow lets you remove suggestions, choose recipients
+                  and review before sending. Try it in the preview above.
+                  These controls are a proposal, not final sharing rules.
                 </p>
               </li>
               <li>
                 <div className="step-art shared">
                   <div className="mock">
-                    <strong>Albums with friends</strong>
+                    <strong>Planned albums with friends</strong>
                     <div className="gallery-photos">
                       <figure>
                         <div className="gallery-photo">
@@ -156,7 +156,7 @@ export default function LandingPage({ source }: { source?: string }) {
                 </div>
                 <h3><span>3.</span> Find photos by friend</h3>
                 <p className="step-copy">
-                  Flashbacks keeps a separate album for each friend. We’re also
+                  We’re planning a separate album for each friend. We’re also
                   considering group albums for the photos from a single hangout.
                 </p>
               </li>
@@ -178,18 +178,27 @@ export default function LandingPage({ source }: { source?: string }) {
             <div>
               <dt>Who sees my photos?</dt>
               <dd>
-                We’re still working out how you confirm suggested photos,
-                who can see them, and what you can do after sending them.
+                The preview proposes that the sender chooses photos and named
+                recipients, then confirms. That proposal still needs testing.
+                Approval by people pictured, recipients’ access and removal
+                after sending are not decided yet.
               </dd>
             </div>
             <div>
               <dt>What does nearby detection use?</dt>
               <dd>
-                Flashbacks uses Bluetooth and location with the permissions
-                you grant. Location can help detect when you’re near a friend
-                if Bluetooth is off. We’re still working out how often
-                Flashbacks would check proximity with our server.
+                We plan to request Bluetooth and location permissions for
+                proximity detection. What proximity data is collected, how it
+                is stored and how often detection runs still need to be defined
+                and tested. We’re exploring a manual invite when detection
+                misses someone; reliability and battery use are unverified.
               </dd>
+            </div>
+            <div>
+              <dt>Will photos keep their original quality? Can I delete them?</dt>
+              <dd>Transfer quality is still being evaluated. Deleting your own
+                copy and removing someone else’s access are different actions;
+                post-send controls and their limits are not decided yet.</dd>
             </div>
           </dl>
           <a className="button bottom-cta" href="#waitlist">Notify me at launch</a>

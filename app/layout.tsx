@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "Flashbacks | Photo suggestions for sharing with friends";
 const description =
-  "Flashbacks is in development: a planned app that suggests photos from your camera roll to share with the friends you spent time with. Explore the concept.";
+  "Find photos from time together and choose which ones to share with friends. Try the Flashbacks iPhone beta on TestFlight.";
 
 export const metadata: Metadata = {
   icons: { icon: "/flashbacks-icon.png", apple: "/flashbacks-icon.png" },

@@ -1,37 +1,18 @@
+import BrandLogo from "./brand-logo";
 import Image from "next/image";
 import LandingMotion from "./landing-motion";
-import BrandLogo from "./brand-logo";
+import { Brand, SiteFooter } from "./site-info";
 import SharingPreview from "./sharing-preview";
 import FeatureOrbit from "./feature-orbit";
 import Faq from "./faq";
 import BetaSlider from "./beta-slider";
 import BetaParticles from "./beta-particles";
 
-function Brand() {
-  return (
-    <a className="brand" href="/" aria-label="Flashbacks home">
-      <BrandLogo className="brand-mark" />{" "}
-      flashbacks
-    </a>
-  );
-}
 const questions = [
-  [
-    "Do my friends need Flashbacks?",
-    "The planned hangout detection would work with connected friends using Flashbacks. Receiving without the app is unresolved. Web links and exporting to a chat are research ideas, not committed features.",
-  ],
-  [
-    "Who would receive my photos?",
-    "In the proposed flow, you review the suggested photos and named recipients before sending. How sharing permission, consent of people pictured and recipient access would work is still being decided.",
-  ],
-  [
-    "What would Bluetooth and location be used for?",
-    "To help identify time spent near connected friends, so Flashbacks could suggest relevant photos afterward. Detection reliability, battery impact, location-data storage and visibility still need to be worked out and tested.",
-  ],
-  [
-    "What is still being worked out?",
-    "Flashbacks is still in development. Suggestion quality, sharing controls, deletion after sending and data handling are unresolved. Separate friend albums are planned; group albums are under consideration. There is no chat, and no launch date yet.",
-  ],
+  ["Do my friends need Flashbacks?", "Yes. You both need the app and an accepted friend request to share through Flashbacks."],
+  ["Does Flashbacks send photos automatically?", "You choose the photos and recipients before anything is sent. Check your selection carefully. Original files can include location data."],
+  ["Why Bluetooth and location?", "They help identify when you spent time with friends. You can also choose photos manually from Today."],
+  ["Who can see my profile?", "Other members can see your name, username and avatar before adding you. Viewing your profile alone gives them no access to your shared photos."],
 ];
 export default function LandingPage() {
   return (
@@ -50,18 +31,18 @@ export default function LandingPage() {
         <section className="shell hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="status">
-              <span /> In development
+              <span /> iPhone beta
             </p>
-            <h1 id="hero-title">Automatically share photos with the friends you took them with.</h1>
+            <h1 id="hero-title">Share photos with the friends who were there.</h1>
             <p className="intro">
-              The idea: your photos find their way to the friends who were there.
+              Flashbacks finds photos from your time together. You choose what to send and who gets it.
             </p>
             <div className="hero-actions">
               <a className="button" href="https://testflight.apple.com/join/3abJU27q">
                 Join beta
               </a>
               <a className="text-link" href="#concept">
-                Explore the concept <span aria-hidden="true">↓</span>
+                Try the demo <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -147,10 +128,9 @@ export default function LandingPage() {
                 </div>
                 <div className="shared-moment-status"><span aria-hidden="true">✓</span><div><strong>Everyone has all 24 photos</strong><small>Shared tonight with Maya & Leo</small></div></div>
               </div>
-              <h3>Everyone’s photos. That same night.</h3>
+              <h3>Choose what to share.</h3>
               <p>
-                Photos go both ways automatically that night. Everyone gets
-                the originals, with location/time data preserved.
+                Review the photos and names before you send. Your friends can share their shots back.
               </p>
             </div>
             <div className="looking-back">
@@ -180,9 +160,7 @@ export default function LandingPage() {
           <div>
             <p className="section-tag">A few things to know</p>
             <h2 id="questions-title">
-              Good questions.
-              <br />
-              Some open answers.
+              Common questions.
             </h2>
           </div>
           <Faq questions={questions} />
@@ -204,11 +182,7 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
-      <footer className="shell site-footer">
-        <Brand />
-        <span>An idea for time with friends.</span>
-        <span>© 2026 Flashbacks</span>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

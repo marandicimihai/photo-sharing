@@ -20,9 +20,8 @@ export function SiteFooter() {
 }
 
 export function Contact() {
-  const email = process.env.FLASHBACKS_SUPPORT_EMAIL;
-  return email ? <a href={"mailto:" + email}>{email}</a> :
-    <>Open TestFlight, select Flashbacks and tap Send Beta Feedback to contact the team.</>;
+  const email = "flashbacks.md@gmail.com";
+  return <a href={"mailto:" + email}>{email}</a>;
 }
 
 export function InfoPage({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {

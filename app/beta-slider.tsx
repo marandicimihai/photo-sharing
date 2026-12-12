@@ -76,7 +76,7 @@ export default function BetaSlider() {
       currentValue.current = 100;
       setValue(100);
       resetTimer.current = window.setTimeout(returnToStart, 1000);
-      window.location.assign("https://testflight.apple.com/join/3abJU27q");
+      window.open("https://testflight.apple.com/join/3abJU27q", "_blank", "noopener,noreferrer");
       return;
     }
     returnToStart();
@@ -89,7 +89,7 @@ export default function BetaSlider() {
       <span className="beta-slide-label" aria-hidden="true">Slide to join beta testing</span>
       <span className="beta-slide-destination" aria-hidden="true"><BrandLogo /></span>
       <input ref={input} type="range" min="0" max="100" value={value}
-        aria-label="Slide to join beta testing"
+        aria-label="Slide to join beta testing in a new tab"
         aria-valuetext={value >= 80 ? "Release to open TestFlight" : "Slide right to open TestFlight"}
         onChange={(event) => { currentValue.current = Number(event.currentTarget.value); setValue(currentValue.current); }}
         onPointerDown={(event) => {

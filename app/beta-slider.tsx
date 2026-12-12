@@ -7,6 +7,7 @@ export default function BetaSlider() {
   const [value, setValue] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const dragging = useRef(false);
+  const currentValue = useRef(0);
   const [travel, setTravel] = useState(0);
   useEffect(() => {
     const element = input.current;
@@ -16,22 +17,17 @@ export default function BetaSlider() {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     const release = () => {
-      if (dragging.current) finish(Number(element.value));
+      if (dragging.current) finish(currentValue.current);
     };
-    const cancel = () => { dragging.current = false; setValue(0); };
-    const recover = (event: PointerEvent) => {
-      if (dragging.current && event.buttons === 0) cancel();
-    };
+    const cancel = () => { dragging.current = false; currentValue.current = 0; setValue(0); };
     window.addEventListener("pointerup", release, true);
     window.addEventListener("pointercancel", cancel);
     window.addEventListener("blur", cancel);
-    window.addEventListener("pointermove", recover);
     return () => {
       observer.disconnect();
       window.removeEventListener("pointerup", release, true);
       window.removeEventListener("pointercancel", cancel);
       window.removeEventListener("blur", cancel);
-      window.removeEventListener("pointermove", recover);
     };
   }, []);
   const distance = travel * value / 100;
@@ -39,9 +35,10 @@ export default function BetaSlider() {
   const rotation = distance / 28;
   function finish(current: number) {
     dragging.current = false;
-    if (current >= 95) {
-      window.open("https://testflight.apple.com/join/3abJU27q", "_blank", "noopener,noreferrer");
+    if (current >= 80) {
+      window.location.assign("https://testflight.apple.com/join/3abJU27q");
     }
+    currentValue.current = 0;
     setValue(0);
   }
   return (
@@ -51,18 +48,27 @@ export default function BetaSlider() {
       <span className="beta-slide-label" aria-hidden="true">Slide to join beta testing</span>
       <span className="beta-slide-destination" aria-hidden="true"><BrandLogo /></span>
       <input ref={input} type="range" min="0" max="100" value={value}
-        aria-label="Slide to join beta testing in a new tab"
-        aria-valuetext={value >= 95 ? "Release to open TestFlight" : "Slide right to open TestFlight"}
-        onChange={(event) => setValue(Number(event.currentTarget.value))}
+        aria-label="Slide to join beta testing"
+        aria-valuetext={value >= 80 ? "Release to open TestFlight" : "Slide right to open TestFlight"}
+        onChange={(event) => { currentValue.current = Number(event.currentTarget.value); setValue(currentValue.current); }}
         onPointerDown={(event) => {
           if (event.button !== 0) return;
+          event.preventDefault();
           dragging.current = true;
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
-        onLostPointerCapture={() => { dragging.current = false; setValue(0); }}
-        onPointerCancel={() => { dragging.current = false; setValue(0); }}
+        onPointerMove={(event) => {
+          if (!dragging.current) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const next = Math.max(0, Math.min(100, (event.clientX - bounds.left - 28) / Math.max(1, bounds.width - 56) * 100));
+          currentValue.current = next;
+          setValue(next);
+        }}
+        onPointerUp={() => { if (dragging.current) finish(currentValue.current); }}
+        onLostPointerCapture={() => { dragging.current = false; currentValue.current = 0; setValue(0); }}
+        onPointerCancel={() => { dragging.current = false; currentValue.current = 0; setValue(0); }}
         onKeyUp={(event) => {
-          if (["ArrowRight", "ArrowLeft", "End", "Home", "PageUp", "PageDown"].includes(event.key) && Number(event.currentTarget.value) >= 95) finish(Number(event.currentTarget.value));
+          if (["ArrowRight", "ArrowLeft", "End", "Home", "PageUp", "PageDown"].includes(event.key) && Number(event.currentTarget.value) >= 80) finish(Number(event.currentTarget.value));
         }}
       />
     </div>

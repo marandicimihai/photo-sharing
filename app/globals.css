@@ -1108,7 +1108,7 @@ h2 {
 .orbit-controls button:hover {background:#292929;}
 @media(max-width:760px) {
   .orbit-viewport {height:470px;overflow:visible;}
-  .feature-orbit {overflow:hidden;margin-inline:-24px;}
+  .feature-orbit {overflow:hidden;margin-inline:0;}
   .orbit-feature {width:280px;height:378.824px;padding:19.765px;border-radius:18px;}
   .orbit-feature>div {zoom:0.823529;}
 }
@@ -1275,7 +1275,7 @@ h2 {
 .beta-slide-label {padding-left:12px;padding-right:22px;font-size:14px;color:#eee;pointer-events:none;opacity:calc(1 - var(--slide-progress));}
 .beta-slide-destination {position:absolute;right:17px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:#aaa;pointer-events:none;}
 .beta-slide-destination .app-logo {width:26px;height:26px;}
-.beta-slide input {position:absolute;inset:7px;width:calc(100% - 14px);height:56px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:grab;touch-action:pan-y;border-radius:32px;}
+.beta-slide input {position:absolute;inset:7px;width:calc(100% - 14px);height:56px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:grab;touch-action:none;border-radius:32px;}
 .beta-slide input:active {cursor:grabbing;}
 .beta-slide input::-webkit-slider-runnable-track {height:56px;background:transparent;border-radius:32px;}
 .beta-slide input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;height:56px;width:56px;border:0;border-radius:50%;background:#f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 3px 10px #0004;}

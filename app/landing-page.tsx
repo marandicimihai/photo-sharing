@@ -1,9 +1,12 @@
 import Image from "next/image";
 import LandingMotion from "./landing-motion";
+import PageLoader from "./page-loader";
 import BrandLogo from "./brand-logo";
-import BetaSection from "./beta-section";
-import WaitlistForm from "./waitlist-form";
 import SharingPreview from "./sharing-preview";
+import FeatureOrbit from "./feature-orbit";
+import Faq from "./faq";
+import BetaSlider from "./beta-slider";
+import BetaParticles from "./beta-particles";
 
 function Brand() {
   return (
@@ -31,16 +34,17 @@ const questions = [
     "Flashbacks is still in development. Suggestion quality, sharing controls, deletion after sending and data handling are unresolved. Separate friend albums are planned; group albums are under consideration. There is no chat, and no launch date yet.",
   ],
 ];
-export default function LandingPage({ source }: { source?: string }) {
+export default function LandingPage() {
   return (
     <>
+      <PageLoader />
       <LandingMotion />
       <header className="shell site-header">
         <Brand />
         <nav aria-label="Main">
           <a href="#concept">The idea</a>
-          <a href="#waitlist" className="nav-cta">
-            Keep me posted <span aria-hidden="true">↗</span>
+          <a href="#beta" className="nav-cta nav-beta">
+            Join beta <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </header>
@@ -50,14 +54,13 @@ export default function LandingPage({ source }: { source?: string }) {
             <p className="status">
               <span /> In development
             </p>
-            <h1 id="hero-title">See which photos to share after a hangout.</h1>
+            <h1 id="hero-title">Automatically share photos with the friends you took them with.</h1>
             <p className="intro">
-              The idea: suggest photos from your camera roll to share with the
-              friends you spent time with.
+              The idea: your photos find their way to the friends who were there.
             </p>
             <div className="hero-actions">
-              <a className="button" href="#waitlist">
-                Notify me at launch
+              <a className="button" href="https://testflight.apple.com/join/3abJU27q">
+                Join beta
               </a>
               <a className="text-link" href="#concept">
                 Explore the concept <span aria-hidden="true">↓</span>
@@ -65,7 +68,6 @@ export default function LandingPage({ source }: { source?: string }) {
             </div>
           </div>
           <div className="hero-art">
-            <div className="photo-label">A Friday worth keeping.</div>
             <div className="hero-photo">
               <Image
                 src="/photos/dinner.webp"
@@ -75,64 +77,27 @@ export default function LandingPage({ source }: { source?: string }) {
                 preload
               />
             </div>
-            <div className="suggestion-slip">
-              <div className="slip-icon" aria-hidden="true"><BrandLogo /></div>
-              <div>
-                <strong>A few photos for Maya & Leo</strong>
-                <p>From your Friday dinner</p>
-              </div>
-              <div className="slip-thumbs">
-                {["toast", "friends"].map((id) => (
-                  <Image
-                    key={id}
-                    src={`/photos/${id}.webp`}
-                    width={48}
-                    height={58}
-                    alt=""
-                  />
-                ))}
-              </div>
-            </div>
-            <p className="art-note">App concept · Sample photos</p>
-          </div>
-        </section>
-        <section className="shell moment" aria-labelledby="moment-title">
-          <div className="moment-title">
-            <BrandLogo className="tiny-spark" />
-            <h2 id="moment-title">
-              The evening ends.
-              <br />
-              The photos are still on your phones.
-            </h2>
-          </div>
-          <div className="moment-story">
-            <div className="story-strip">
-              <figure>
+            <button className="suggestion-slip" type="button" aria-label="Sample Flashbacks notification">
+              <span className="slip-header">
+                <span className="slip-icon" aria-hidden="true"><BrandLogo /></span>
+                <span>Flashbacks</span>
+                <span className="slip-time">now</span>
+              </span>
+              <span className="slip-content">
+                <span className="slip-copy">
+                  <strong>A few photos for Maya & Leo</strong>
+                  <span className="slip-description">From your Friday dinner</span>
+                </span>
                 <Image
-                  src="/photos/toast.webp"
-                  alt="Friends raising glasses at dinner"
-                  width={210}
-                  height={140}
-                />
-                <figcaption>A toast on your phone.</figcaption>
-              </figure>
-              <figure>
-                <Image
+                  className="slip-thumbnail"
                   src="/photos/friends.webp"
-                  alt="Friends sitting together at the table"
-                  width={210}
-                  height={140}
+                  width={44}
+                  height={44}
+                  alt=""
                 />
-                <figcaption>A moment on theirs.</figcaption>
-              </figure>
-              <div className="home-symbol" aria-hidden="true">
-                ⌂<small>Back home</small>
-              </div>
-            </div>
-            <p>
-              Some photos are worth sending. Flashbacks would help you find them
-              while the evening is still fresh.
-            </p>
+              </span>
+            </button>
+            <p className="art-note">App concept · Sample photos</p>
           </div>
         </section>
         <section
@@ -142,24 +107,21 @@ export default function LandingPage({ source }: { source?: string }) {
         >
           <div className="shell concept-layout">
             <div className="concept-copy">
-              <p className="section-tag">A look inside</p>
-              <h2 id="concept-title">One evening.<br /> A few good photos.</h2>
-              <p>A Friday dinner, the friends who were there, and a few photos from the evening. Here’s how an album could look in Flashbacks.</p>
-              <p className="quiet-note">An early app concept, illustrated with sample photos.</p>
+              <h2 id="concept-title">Try it.<br /> Take a look around.</h2>
+              <p>Explore the interactive demo. Open a hangout, choose photos and friends, then try sending. Everything here uses sample photos and people.</p>
             </div>
             <SharingPreview />
           </div>
         </section>
         <section className="shell fits" aria-labelledby="fits-title">
           <div className="fits-heading">
-            <p className="section-tag">The proposed experience</p>
             <h2 id="fits-title">
               From being together
               <br />
               to looking back.
             </h2>
           </div>
-          <div className="fits-grid">
+          <FeatureOrbit>
             <div className="detection">
               <div
                 className="proximity-art"
@@ -172,39 +134,50 @@ export default function LandingPage({ source }: { source?: string }) {
                 <span className="person person-leo">Leo</span>
                 <span className="near-label">Time together</span>
               </div>
-              <h3>A starting point for suggestions.</h3>
+              <h3>Automatic proximity detection.</h3>
               <p>
-                Planned Bluetooth and location detection would help identify
-                hangouts with connected friends. That context could help surface
-                photos worth reviewing afterward.
+                Bluetooth and location detect time with friends and bring
+                the photos from your hangout together.
               </p>
             </div>
-            <div className="album">
-              <div className="album-art">
-                <div className="album-spine" />
-                <Image
-                  src="/photos/friends.webp"
-                  width={260}
-                  height={170}
-                  alt="Sample cover photo for an album with Maya"
-                />
-                <div className="album-caption">
-                  <span>
-                    With Maya<small>Planned friend album</small>
-                  </span>
-                  <span aria-hidden="true">↗</span>
+            <div className="night-sharing">
+              <div className="shared-moment-art" aria-label="Friday dinner: all 24 photos shared with you, Maya and Leo">
+                <Image src="/photos/dinner.webp" width={580} height={380} alt="Friends sharing dinner outdoors" />
+                <div className="shared-moment-caption">
+                  <span>Friday dinner</span>
+                  <div className="shared-moment-people" aria-hidden="true"><span>You</span><span>M</span><span>L</span></div>
                 </div>
+                <div className="shared-moment-status"><span aria-hidden="true">✓</span><div><strong>Everyone has all 24 photos</strong><small>Shared tonight with Maya & Leo</small></div></div>
               </div>
-              <h3>A place to find them again.</h3>
+              <h3>Everyone’s photos. That same night.</h3>
               <p>
-                After you send, the idea is to keep shared photos in a separate
-                album for each friend. Photos you receive would have a place
-                there, too.
+                Photos go both ways automatically that night. Everyone gets
+                the originals, with location/time data preserved.
               </p>
             </div>
-          </div>
+            <div className="looking-back">
+              <div className="hangout-history" aria-label="Memories automatically grouped by hangout">
+                <div className="history-month">Your hangouts</div>
+                {[
+                  ["dinner.webp", "Friday dinner", "Maya & Leo", "Dec 11"],
+                  ["beach-picnic.jpg", "Beach picnic", "Maya & Alex", "Dec 5"],
+                  ["forest-hike.jpg", "A walk in the woods", "Leo & Alex", "Nov 29"],
+                ].map(([photo, title, friends, date]) => (
+                  <div className="history-hangout" key={title}>
+                    <Image src={`/photos/${photo}`} width={60} height={60} alt={title} />
+                    <div><strong>{title}</strong><small>{friends}</small></div>
+                    <time>{date}</time>
+                  </div>
+                ))}
+              </div>
+              <h3>Looking back, together.</h3>
+              <p>
+                Revisit moments with friends, automatically sorted by hangout.
+                The whole evening together, beyond an endless camera roll.
+              </p>
+            </div>
+          </FeatureOrbit>
         </section>
-        <BetaSection />
         <section className="shell questions" aria-labelledby="questions-title">
           <div>
             <p className="section-tag">A few things to know</p>
@@ -214,34 +187,22 @@ export default function LandingPage({ source }: { source?: string }) {
               Some open answers.
             </h2>
           </div>
-          <div className="faq">
-            {questions.map(([q, a]) => (
-              <details key={q}>
-                <summary>
-                  {q}
-                  <span aria-hidden="true">+</span>
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq questions={questions} />
         </section>
         <section
           className="signup-section"
-          id="waitlist"
+          id="beta"
           aria-labelledby="signup-title"
         >
+          <BetaParticles />
           <div className="shell signup-inner">
-            <BrandLogo className="signup-spark" />
-            <p className="status">
-              <span /> Still taking shape
+            <p className="signup-badge">We're still building</p>
+            <h2 id="signup-title">Join the beta</h2>
+            <p className="signup-description">
+              Try an early version of Flashbacks and help shape what comes next.
             </p>
-            <h2 id="signup-title">
-              Get an email when
-              <br />
-              Flashbacks is ready.
-            </h2>
-            <WaitlistForm source={source} />
+            <BetaSlider />
+            <p className="signup-beta-note">For iPhone, through TestFlight. An early build, with more to come.</p>
           </div>
         </section>
       </main>

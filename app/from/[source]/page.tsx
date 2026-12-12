@@ -13,5 +13,5 @@ export default async function CampaignPage({
 }) {
   const source = normalizeSource((await params).source);
   if (!source) notFound();
-  return <LandingPage source={source} />;
+  return <LandingPage />;
 }

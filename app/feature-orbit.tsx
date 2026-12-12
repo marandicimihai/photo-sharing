@@ -41,14 +41,14 @@ export default function FeatureOrbit({ children }: { children: ReactNode }) {
       const dt = Math.min(now - previous, 32);
       previous = now;
       const motion = physics.current;
-      if (!motion.dragging && now - motion.lastInput > 90) {
-        if (motion.target !== null || Math.abs(motion.velocity) < 0.0007 || reducedMotion.current) {
+      if (!motion.dragging && now - motion.lastInput > 0) {
+        if (motion.target !== null || Math.abs(motion.velocity) < 0.00015 || reducedMotion.current) {
           // Phones use three single-front stops; desktop alternates across six stops.
           const spacing = snapSpacing.current;
           const target = motion.target ?? Math.round(motion.position / spacing) * spacing;
           motion.target = target;
           const distance = target - motion.position;
-          motion.position += reducedMotion.current ? distance : distance * (1 - Math.exp(-dt / 140));
+          motion.position += reducedMotion.current ? distance : distance * (1 - Math.exp(-dt / 90));
           motion.velocity = 0;
           if (Math.abs(distance) < 0.0001) {
             motion.position = target;
@@ -56,7 +56,7 @@ export default function FeatureOrbit({ children }: { children: ReactNode }) {
           }
         } else {
           motion.position += motion.velocity * dt;
-          motion.velocity *= Math.exp(-dt / 480);
+          motion.velocity *= Math.exp(-dt / 340);
         }
         setStep(motion.position);
       }
@@ -89,7 +89,7 @@ export default function FeatureOrbit({ children }: { children: ReactNode }) {
       physics.current.velocity = 0;
     };
     const recover = (event: PointerEvent) => {
-      if (physics.current.dragging && event.buttons === 0) cancel();
+      if (event.pointerType === "mouse" && physics.current.dragging && event.buttons === 0) cancel();
     };
     window.addEventListener("pointerup", release, true);
     window.addEventListener("pointercancel", cancel);
@@ -137,9 +137,9 @@ export default function FeatureOrbit({ children }: { children: ReactNode }) {
         onPointerMove={(event) => {
           const motion = physics.current;
           if (!motion.dragging) return;
-          if (event.buttons === 0) { motion.dragging = false; motion.velocity = 0; return; }
+          if (event.pointerType === "mouse" && event.buttons === 0) { motion.dragging = false; motion.velocity = 0; return; }
           const now = performance.now();
-          const movement = (motion.x - event.clientX) / 360;
+          const movement = (motion.x - event.clientX) / (mobile ? 120 : 360);
           const elapsed = Math.max(8, now - motion.time);
           motion.position += movement;
           motion.velocity = Math.max(-0.012, Math.min(0.012, motion.velocity * 0.3 + movement / elapsed * 0.7));
@@ -164,7 +164,7 @@ export default function FeatureOrbit({ children }: { children: ReactNode }) {
           return (
             <div className="orbit-feature" role="group" aria-roledescription="slide" aria-label={`${index + 1} of 3: ${names[index]}`}
               style={{
-                transform: `translate(-50%, -50%) translateX(${Math.sin(angle) * (mobile ? 38 : 64)}%) translateY(${(mobile ? (1 - depth) * -28 : -Math.min(depth, 0) * 24)}px)`,
+                transform: `translate(-50%, -50%) translateX(${mobile ? `calc(var(--orbit-radius) * ${Math.sin(angle)})` : `${Math.sin(angle) * 64}%`}) translateY(${(mobile ? (1 - depth) * -28 : -Math.min(depth, 0) * 24)}px)`,
                 zIndex: Math.round((depth + 1) * 10),
                 opacity: 1,
               }}>

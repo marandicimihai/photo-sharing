@@ -1108,7 +1108,7 @@ h2 {
 .orbit-controls button:hover {background:#292929;}
 @media(max-width:760px) {
   .orbit-viewport {height:470px;overflow:visible;}
-  .feature-orbit {overflow:hidden;margin-inline:0;}
+  .feature-orbit {--orbit-radius:clamp(0px,calc((100vw - 304px) / 2),106px);width:100vw;max-width:100vw;overflow:clip;margin-inline:calc(50% - 50vw);}
   .orbit-feature {width:280px;height:378.824px;padding:19.765px;border-radius:18px;}
   .orbit-feature>div {zoom:0.823529;}
 }

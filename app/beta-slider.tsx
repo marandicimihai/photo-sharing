@@ -9,6 +9,40 @@ export default function BetaSlider() {
   const dragging = useRef(false);
   const currentValue = useRef(0);
   const [travel, setTravel] = useState(0);
+  const resetFrame = useRef(0);
+  const resetTimer = useRef(0);
+  const opened = useRef(false);
+
+  function stopReset() {
+    cancelAnimationFrame(resetFrame.current);
+    clearTimeout(resetTimer.current);
+  }
+
+  function returnToStart() {
+    stopReset();
+    opened.current = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      currentValue.current = 0;
+      setValue(0);
+      return;
+    }
+    let previous = performance.now();
+    function animate(now: number) {
+      const elapsed = Math.min(now - previous, 64);
+      previous = now;
+      currentValue.current *= Math.exp(-elapsed / 100);
+      if (currentValue.current < .1) currentValue.current = 0;
+      setValue(currentValue.current);
+      if (currentValue.current > 0) resetFrame.current = requestAnimationFrame(animate);
+    }
+    resetFrame.current = requestAnimationFrame(animate);
+  }
+
+  function cancelDrag() {
+    if (!dragging.current || opened.current) return;
+    dragging.current = false;
+    returnToStart();
+  }
   useEffect(() => {
     const element = input.current;
     if (!element) return;
@@ -19,11 +53,12 @@ export default function BetaSlider() {
     const release = () => {
       if (dragging.current) finish(currentValue.current);
     };
-    const cancel = () => { dragging.current = false; currentValue.current = 0; setValue(0); };
+    const cancel = () => cancelDrag();
     window.addEventListener("pointerup", release, true);
     window.addEventListener("pointercancel", cancel);
     window.addEventListener("blur", cancel);
     return () => {
+      stopReset();
       observer.disconnect();
       window.removeEventListener("pointerup", release, true);
       window.removeEventListener("pointercancel", cancel);
@@ -36,11 +71,17 @@ export default function BetaSlider() {
   function finish(current: number) {
     dragging.current = false;
     if (current >= 80) {
+      stopReset();
+      opened.current = true;
+      currentValue.current = 100;
+      setValue(100);
+      resetTimer.current = window.setTimeout(returnToStart, 1000);
       window.location.assign("https://testflight.apple.com/join/3abJU27q");
+      return;
     }
-    currentValue.current = 0;
-    setValue(0);
+    returnToStart();
   }
+
   return (
     <div className="beta-slide" style={{ "--slide-progress": value / 100, "--slide-distance": `${distance}px`, "--slide-rotation": `${rotation}rad` } as CSSProperties}>
       <span className="beta-slide-fill" aria-hidden="true" />
@@ -54,6 +95,8 @@ export default function BetaSlider() {
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           event.preventDefault();
+          stopReset();
+          opened.current = false;
           dragging.current = true;
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
@@ -65,8 +108,8 @@ export default function BetaSlider() {
           setValue(next);
         }}
         onPointerUp={() => { if (dragging.current) finish(currentValue.current); }}
-        onLostPointerCapture={() => { dragging.current = false; currentValue.current = 0; setValue(0); }}
-        onPointerCancel={() => { dragging.current = false; currentValue.current = 0; setValue(0); }}
+        onLostPointerCapture={cancelDrag}
+        onPointerCancel={cancelDrag}
         onKeyUp={(event) => {
           if (["ArrowRight", "ArrowLeft", "End", "Home", "PageUp", "PageDown"].includes(event.key) && Number(event.currentTarget.value) >= 80) finish(Number(event.currentTarget.value));
         }}

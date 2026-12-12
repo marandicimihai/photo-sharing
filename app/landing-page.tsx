@@ -1,6 +1,5 @@
 import Image from "next/image";
 import LandingMotion from "./landing-motion";
-import PageLoader from "./page-loader";
 import BrandLogo from "./brand-logo";
 import SharingPreview from "./sharing-preview";
 import FeatureOrbit from "./feature-orbit";
@@ -37,7 +36,6 @@ const questions = [
 export default function LandingPage() {
   return (
     <>
-      <PageLoader />
       <LandingMotion />
       <header className="shell site-header">
         <Brand />

@@ -7,11 +7,11 @@ export const metadata = {
 };
 
 export default function Support() {
-  return <InfoPage title="Flashbacks support" lead="Get help with the iPhone beta.">
+  return <InfoPage title="Flashbacks support" lead="Get help with the iPhone app.">
     <section className="contact-panel">
       <h2>Contact the team</h2>
       <p><Contact /></p>
-      <p>Include your iOS version, TestFlight build number and what happened. Leave out passwords, sign-in codes, private photos and identity documents.</p>
+      <p>Include your iOS version, app version or TestFlight build number and what happened. Leave out passwords, sign-in codes, private photos and identity documents.</p>
     </section>
     <section>
       <h2>Can’t sign in?</h2>

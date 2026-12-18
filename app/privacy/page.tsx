@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Privacy() {
   return <InfoPage title="Privacy policy" lead="Flashbacks suggests photos from time you spend with friends. You choose what to send and who receives it.">
-    <small>Updated 12 December 2026 · iPhone beta and website</small>
+    <small>Updated 18 December 2026 · iPhone app and website</small>
     <section>
       <h2>Your account and what others see</h2>
       <p>We use your email, account ID and sign-in information to authenticate you. Google sign-in can provide your name and profile image. We store your username, display name, profile details, friend requests, friendships and blocks.</p>
@@ -27,8 +27,12 @@ export default function Privacy() {
     </section>
     <section>
       <h2>Services and notifications</h2>
-      <p>Supabase provides account, database and file storage services. Google processes Google sign-in when used. Apple handles TestFlight distribution and can process device tokens and alerts when push notifications are enabled. The app also schedules reminders locally. You can turn notifications off in iPhone Settings.</p>
+      <p>Supabase provides account, database and file storage services. Google processes Google sign-in when used. Apple handles app distribution and can process device tokens and alerts when push notifications are enabled. The app also schedules reminders locally. You can turn notifications off in iPhone Settings.</p>
       <p>This site uses Vercel for hosting and Web Analytics to measure visits, referral sources, pages and device types. The interactive demo uses sample photos. It does not need access to your library.</p>
+    </section>
+    <section>
+      <h2>Optional beta diagnostics</h2>
+      <p>In the beta app, you can start a support session that shares your account identity, current screen name, app and operating system versions, permission statuses, detection status, pending transfer count and error category with the test team. Sessions stop when you leave the app, stop sharing or after 15 minutes. This feature does not share your photos or coordinates.</p>
     </section>
     <section>
       <h2>Retention and deletion</h2>

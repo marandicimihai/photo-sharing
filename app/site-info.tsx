@@ -12,6 +12,7 @@ export function SiteFooter() {
     <Brand />
     <nav aria-label="Help and privacy" className="help-links">
       <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="/support">Support</a>
       <a href="/support#delete">Delete account</a>
     </nav>
